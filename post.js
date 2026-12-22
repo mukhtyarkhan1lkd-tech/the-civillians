@@ -5,9 +5,9 @@ const ytEmbed = u => {
   try {
     const x = new URL(u), h = x.hostname.replace(/^(www|m)\./, "");
     if (!["youtube.com", "youtu.be"].includes(h)) return "";
-    const list = x.searchParams.get("list"), ok = s => s && /^[\w-]{8,60}$/.test(s);
+    const ok = s => s && /^[\w-]{8,60}$/.test(s);
     const id = h === "youtu.be" ? x.pathname.slice(1) : x.searchParams.get("v") || (x.pathname.match(/^\/(?:live|shorts|embed)\/([\w-]+)/) || [])[1];
-    if (ok(id)) return "https://www.youtube-nocookie.com/embed/" + id + (ok(list) ? "?list=" + list : "");
+    if (ok(id)) return "https://www.youtube-nocookie.com/embed/" + id;
   } catch {}
   return "";
 };
